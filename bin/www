@@ -20,7 +20,9 @@ mongoose.set("strictQuery", false);
 const mongoDB = "mongodb+srv://cooluser:b8Flxbh1uRdkCqyK@cluster0.saxru6r.mongodb.net/local_library?appName=Cluster0";
 
 async function connectMongoose() {
-  await mongoose.connect(mongoDB);
+  await mongoose.connect(mongoDB, {
+    tlsAllowInvalidCertificates: true
+  });
 }
 
 try {
@@ -29,6 +31,29 @@ try {
   console.error("Failed to connect to MongoDB:", err);
   process.exit(1);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /**
  * Create HTTP server.
  */

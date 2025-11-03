@@ -48,5 +48,6 @@ app.use(function (err, req, res, next) {
   res.render('error');
 });
 
+
 // Exporta a aplicação para ser usada em outro arquivo (geralmente bin/www)
 module.exports = app;
