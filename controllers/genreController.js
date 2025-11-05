@@ -1,8 +1,13 @@
 const Genre = require("../models/genre");
+const Book = require("../models/book");
 
 // Display list of all Genre.
 exports.genre_list = async (req, res, next) => {
-    res.send("NOT IMPLEMENTED: Genre list");
+    const allGenres = await Genre.find().sort({ name: 1 }).exec();
+    res.render("genre_list", {
+        title: "Genre List",
+        genre_list: allGenres,
+    });
 };
 
 // Display detail page for a specific Genre.
