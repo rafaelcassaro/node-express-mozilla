@@ -6,6 +6,8 @@ const { body, validationResult } = require("express-validator");
 exports.bookinstance_list = async (req, res, next) => {
     const allBookInstances = await BookInstance.find().populate("book").exec();
 
+    console.log(allBookInstances[0].book.title);
+
     res.render("bookinstance_list", {
         title: "Book Instance List",
         bookinstance_list: allBookInstances,
@@ -91,12 +93,35 @@ exports.bookinstance_create_post = [
 
 // Display BookInstance delete form on GET.
 exports.bookinstance_delete_get = async (req, res, next) => {
-    res.send("NOT IMPLEMENTED: BookInstance delete GET");
+    const bookDetailInstance = await BookInstance.findById(req.params.id)
+        .exec();
+
+    if (bookDetailInstance === null) {
+        // No results.
+        const err = new Error("Book copy not found");
+        err.status = 404;
+        return next(err);
+    }
+
+    res.render("bookinstance_delete", {
+        title: "book Detail Instance:",
+        bookinstance: bookDetailInstance,
+    });
 };
 
 // Handle BookInstance delete on POST.
 exports.bookinstance_delete_post = async (req, res, next) => {
-    res.send("NOT IMPLEMENTED: BookInstance delete POST");
+    const bookDetailInstance = await BookInstance.findById(req.params.id).exec();
+
+    if (bookDetailInstance === null) {
+        // No results.
+        const err = new Error("Book copy not found");
+        err.status = 404;
+        return next(err);
+    }
+    console.log(req.body);
+    await BookInstance.findByIdAndDelete(req.body.bookinstanceid);
+    return res.redirect("/catalog/bookinstances");
 };
 
 // Display BookInstance update form on GET.

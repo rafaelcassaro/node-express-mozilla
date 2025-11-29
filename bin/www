@@ -17,9 +17,8 @@ const mongoose = require("mongoose");
 var port = normalizePort(process.env.PORT || '3000');
 app.set('port', port);
 
+
 mongoose.set("strictQuery", false);
-
-
 
 const mongoDB = process.env.MONGODB_URI;
 

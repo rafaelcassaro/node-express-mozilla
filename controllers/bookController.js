@@ -151,12 +151,35 @@ exports.book_create_post = [
 
 // Display book delete form on GET.
 exports.book_delete_get = async (req, res, next) => {
-    res.send("NOT IMPLEMENTED: Book delete GET");
+    const book = await Book.findById(req.params.id).exec();
+
+    if (book === null) {
+        // No results.
+        const err = new Error("Book not found");
+        err.status = 404;
+        return next(err);
+    }
+
+    res.render("book_delete", {
+        title: "Delete Book",
+        book,
+    });
 };
 
 // Handle book delete on POST.
 exports.book_delete_post = async (req, res, next) => {
-    res.send("NOT IMPLEMENTED: Book delete POST");
+    const book = await Book.findById(req.params.id).exec();
+
+    if (book === null) {
+        // No results.
+        const err = new Error("Book not found");
+        err.status = 404;
+        return next(err);
+    }
+
+
+    await Book.findByIdAndDelete(req.body.bookid);
+    return res.redirect("/catalog/books");
 };
 
 // Display book update form on GET.
